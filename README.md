@@ -1,40 +1,36 @@
 # Recovering Missing Edges in Multilingual and Multimodal Alignment Graphs
 
 **A Comparison of Visual, Text and Speech Pivots**  
-Zijian Zhang · Johns Hopkins University · Multimodal Understanding and Generation, Fall 2026
+Zijian Zhang · Johns Hopkins University · Fall 2026  
+Multimodal Understanding and Generation
 
-Can two frozen encoders be aligned without paired examples between them? We fit separate maps to a shared pivot using disjoint auxiliary pairs, or reuse a pretrained alignment such as CLIP. The experiments compare pivot choices, orthogonal and ridge maps, and three rules for selecting maps from observed edges.
+[Experiment index](missing_visual_multipath/README.md) · [Setup and checks](docs/setup.md) · [Ablation notes](docs/ablations/README.md)
 
-## Code by report section
+How can we compare Chinese and German captions when we have no translations and the speakers described different photographs? We fit a separate map from each language to the same image encoder, then compare captions in that shared space. We also reverse the direction of transfer and connect Swahili to images through English using CLIP.
 
-Most experiment scripts live in [missing_visual_multipath](missing_visual_multipath/). The files below are entry points for separate experiments.
+## Follow the report
 
-| Section | Experiment | Scripts |
+| Section | Focus | Start here |
 | --- | --- | --- |
-| 3 | Feature preparation and alignment | [visual_anchor](visual_anchor/), [multilingual_rosetta](multilingual_rosetta/), [flickr8k_mt_joint](flickr8k_mt_joint/), [xm3600_shared](xm3600_shared/) |
-| 4 | Language retrieval via images and shuffled controls | `modal_validation.py`, `flickr_sw_textcontrol.py`, `shuffle_image_ablation.py` |
-| 5 | Visual retrieval via text and low-resource Swahili transfer | `reverse_visual_bridge.py`, `reverse_visual_extended.py`, `run_xm3600_sw_image.py` |
-| 6 | Comparing and combining pivots | `run_pivot_fusion.py` |
-| 7 | Ridge and orthogonal maps, Rosetta features | `geometry_correction.py`, `edge_geometry_retrieval.py`, `rosetta_official_bridge.py`, `confirm_rosetta85.py` |
-| 7 | OEAA, MC-OEAA and BAGS | `run_oeaa_cifar.py`, `run_mc_oeaa.py`, `run_bags.py` |
-| 8 | Speech retrieval, image synthesis and captioning | `audio_target_retrieval.py`, `audio_stronger.py`, `bridge_image_generation.py`, `bridge_downstream.py` |
+| 3 | Frozen encoders and disjoint training pairs | [Visual features](visual_anchor/README.md) · [Language features](multilingual_rosetta/README.md) |
+| 4 | Images as a bridge between languages | [Flickr8K](missing_visual_multipath/flickr_sw_textcontrol.py) · [XM3600 and FLORES](missing_visual_multipath/modal_validation.py) |
+| 5 | Text as a bridge to images | [French](missing_visual_multipath/run.py) · [Swahili and CLIP](missing_visual_multipath/run_xm3600_sw_image.py) |
+| 6 | Image vs. English text pivots | [Matched budgets and fusion](missing_visual_multipath/run_pivot_fusion.py) |
+| 7 | Ridge, orthogonal maps and automatic selection | [Retrieval](missing_visual_multipath/edge_geometry_retrieval.py) · [OEAA](missing_visual_multipath/run_oeaa_cifar.py) · [MC-OEAA](missing_visual_multipath/run_mc_oeaa.py) · [BAGS](missing_visual_multipath/run_bags.py) |
+| 8 | Speech and generation | [Speech pivot](missing_visual_multipath/modal_validation.py) · [Synthesis](missing_visual_multipath/bridge_image_generation.py) · [Captioning](missing_visual_multipath/bridge_downstream.py) |
 
-## Getting started
+The retrieval experiments show that the advantage of a text pivot varies with how captions were written. Ridge often helps retrieval, but using it on a visual edge can hurt classification. The selection experiments test whether local retrieval scores predict those downstream effects.
 
-For a small numerical check of the BAGS rule, run these commands from the repository root with Python 3 and NumPy installed.
+## Quick check
 
-```bash
-python3 missing_visual_multipath/run_bags.py --self-test
-```
-
-For Flickr8K with Swahili and matched text pivots, start from a CUDA-enabled PyTorch environment with network access and writable cache space. The launcher prepares a virtual environment and downloads dependencies and features.
+From the repository root with Python 3 and NumPy installed, run the synthetic checks for pivot fusion and map selection.
 
 ```bash
-bash missing_visual_multipath/run_flickr_sw_fresh.sh
+bash scripts/check_alignment.sh
 ```
 
-Check individual scripts for dataset paths, feature caches, and model requirements. Some experiments require additional packages, external Rosetta embeddings, or caches produced by earlier runs. Directory-level notes include exploratory settings and sweeps. Use the report for the settings associated with each table.
+For GPU runs and feature preparation, see [Setup](docs/setup.md). The [Flickr8K](flickr8k_mt_joint/README.md) and [XM3600](xm3600_shared/README.md) directories contain additional shared-image controls.
 
-## Provenance
+## Source
 
-This repository collects the alignment experiments from [the original development snapshot](https://github.com/ZijianZhang22/Multimodal_test_switch/tree/9828e217fa35f1b91aa8e7166aa3aeb94a02d6a0). The import preserves the original directory structure. Data, feature caches and model weights are excluded.
+This repository collects the alignment experiments from [the original development snapshot](https://github.com/ZijianZhang22/Multimodal_test_switch/tree/9828e217fa35f1b91aa8e7166aa3aeb94a02d6a0). Datasets, model weights and feature caches are external. The report defines the settings used for its tables. The ablation notes also cover exploratory runs.

@@ -1,3 +1,5 @@
+[Project overview](../README.md) · [Setup](../docs/setup.md)
+
 # Flickr8K-CN + NLLB German: shared-image anchored ZH-DE
 
 ## Objective
