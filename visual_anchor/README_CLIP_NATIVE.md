@@ -49,7 +49,7 @@ This is a self-contained **overlay** on the existing `visual_anchor/` folder, bu
 ## One-command execution
 
 ```bash
-cd /Multimodal_test_switch/visual_anchor
+cd /workspace/Multimodal_project/visual_anchor
 # First, only verify the CLIP native English-image diagnostic and cache features.
 BRIDGE_ONLY=1 bash run_clip_native.sh
 # Then experiments on 10,25,50,100,200 anchors with 3 seeds.

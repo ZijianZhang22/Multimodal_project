@@ -22,8 +22,7 @@ the frozen-map anchor, **not** the cross-language joint objective or orthogonali
 Run on an existing RunPod with the completed 128D Flickr8K baseline:
 
 ```bash
-cd /workspace/Multimodal_test_switch
-git pull --ff-only origin experiment/vlm-unsupervised-a-b
+cd /workspace/Multimodal_project
 
 SEEDS=0 PIVOT_IMAGE_PAIRS=200 \
 OUT=/workspace/fr_visual_pivot_ablation_seed0 \

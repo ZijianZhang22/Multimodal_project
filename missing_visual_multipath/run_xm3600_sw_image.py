@@ -45,7 +45,7 @@ def test():
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--repo',type=Path,default=Path('/workspace/Multimodal_test_switch'))
+    p.add_argument('--repo',type=Path,default=Path(__file__).resolve().parents[1])
     p.add_argument('--cache',type=Path,default=Path('/workspace/rosetta_modal_validation_cache'))
     p.add_argument('--out',type=Path,default=Path('/workspace/xm3600_sw_image'))
     p.add_argument('--device',default='cuda');p.add_argument('--batch',type=int,default=24)

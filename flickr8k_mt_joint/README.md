@@ -24,8 +24,7 @@ the same held-out images, but are not guaranteed to be literal translations.
 
 ## One-seed pilot on RunPod
 
-    cd /workspace/Multimodal_test_switch
-    git pull --ff-only origin experiment/vlm-unsupervised-a-b
+    cd /workspace/Multimodal_project
     BUDGETS='50 100' IMAGE_PAIRS='50 100 200' SEEDS=0 DIM=128 \
       OUT=/workspace/flickr8k_mt_joint_d128 bash flickr8k_mt_joint/run.sh
 

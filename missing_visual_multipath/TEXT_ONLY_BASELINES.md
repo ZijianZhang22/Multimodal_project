@@ -10,8 +10,7 @@ The results file also merges already completed `base` (joint unpaired visual dis
 Run:
 
 ```bash
-cd /workspace/Multimodal_test_switch
-git pull --ff-only origin experiment/vlm-unsupervised-a-b
+cd /workspace/Multimodal_project
 SEEDS=0 FR_BUDGETS='50 350 850' IMAGE_BUDGETS='200 400' \
 REFERENCE=/workspace/fr_wrong_image_control_v1/retrieval.csv \
 OUT=/workspace/fr_text_only_baselines_v1 \

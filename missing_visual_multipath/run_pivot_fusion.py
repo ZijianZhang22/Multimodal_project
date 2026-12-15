@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Missing-edge follow-up: matched-count pivots, multi-pivot fusion, observed-edge geometry selection.
-Run inside original Multimodal_test_switch checkout, using its existing venv.
+Run from this repository with the experiment environment activated.
 Only new XM3600 English MiniLM features are encoded if absent (plus missing original caches).
 No missing-edge labels in map or weight selection. Oracle grid is retrospective only.
 """
@@ -67,7 +67,7 @@ def self_test():
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--repo',type=Path,default=Path('/workspace/Multimodal_test_switch'))
+    ap.add_argument('--repo',type=Path,default=Path(__file__).resolve().parents[1])
     ap.add_argument('--datasets',nargs='+',choices=['flickr8k','xm3600'],default=['xm3600','flickr8k'])
     ap.add_argument('--out',type=Path,default=Path('/workspace/pivot_fusion'))
     ap.add_argument('--xm-cache',type=Path,default=Path('/workspace/rosetta_modal_validation_cache'))

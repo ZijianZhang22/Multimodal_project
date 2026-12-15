@@ -47,9 +47,7 @@ ZH–EN pairs and DE–EN pairs, not guaranteed word-for-word translations.
 If the repository and Python environment are already present:
 
 ```bash
-cd /workspace/Multimodal_test_switch
-git switch experiment/vlm-unsupervised-a-b
-git pull --ff-only origin experiment/vlm-unsupervised-a-b
+cd /workspace/Multimodal_project
 
 # Recommended pilot: fit maps and inspect 400-image validation set
 BUDGETS='50 100' SEEDS='0 1 2' EVAL_SPLIT=val \

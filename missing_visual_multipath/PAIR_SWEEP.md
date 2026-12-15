@@ -33,8 +33,7 @@ the conditions are `base`, `matched_img200`, `matched_joint_img200`,
 ### RunPod
 
 ```bash
-cd /workspace/Multimodal_test_switch
-git pull --ff-only origin experiment/vlm-unsupervised-a-b
+cd /workspace/Multimodal_project
 
 SEEDS=0 \
 FR_BUDGETS='50 100 200 350 500 700 850' \

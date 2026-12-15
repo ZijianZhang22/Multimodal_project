@@ -36,8 +36,7 @@ interpret changes as proof of a true coordinate recovery.
 ## Single dimension validation
 
 ```bash
-cd /workspace/Multimodal_test_switch
-git pull --ff-only origin experiment/vlm-unsupervised-a-b
+cd /workspace/Multimodal_project
 
 BUDGETS='50 100' IMAGE_PAIRS='50 100 200' SEEDS=0 \
   EVAL_SPLIT=val PIVOT_FRAME=local \

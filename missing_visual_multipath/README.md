@@ -37,9 +37,7 @@ text embeddings, NEVER any French paired image, evaluation image or label.
 ## RunPod
 
 ```bash
-cd /workspace/Multimodal_test_switch
-git switch experiment/vlm-unsupervised-a-b
-git pull --ff-only origin experiment/vlm-unsupervised-a-b
+cd /workspace/Multimodal_project
 
 # Requires completed baseline in /workspace/flickr8k_mt_joint_d128
 # with SEEDS=0, DIM=128, DE budget=100, method joint.

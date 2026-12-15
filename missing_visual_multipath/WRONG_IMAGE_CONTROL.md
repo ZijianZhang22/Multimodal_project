@@ -9,8 +9,7 @@ No direct FR-image pair is used for fitting. However, French bilingual links are
 **Important controls:** The script FAILS if base, matched and matched_joint outputs disagree with the previous `fr_pair_budget_sweep_extended/retrieval.csv` for any metric (R@1/R@5/R@10), and audits all image permutations (zero correct assignments, identical image sets). Each image budget uses five independent deterministic wrong-permutation repetitions by default; no negative control is selected by test accuracy. Image pools are training-only.
 
 ```bash
-cd /workspace/Multimodal_test_switch
-git pull --ff-only origin experiment/vlm-unsupervised-a-b
+cd /workspace/Multimodal_project
 SEEDS=0 FR_BUDGETS='50 350 850' IMAGE_BUDGETS='200 400' SHUFFLES=5 \
 REFERENCE=/workspace/fr_pair_budget_sweep_extended/retrieval.csv \
 OUT=/workspace/fr_wrong_image_control_v1 \
